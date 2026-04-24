@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Toast Message Test</title>
+  <link rel="stylesheet" href="./dist/styles.css">
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      max-width: 600px;
+      margin: 100px auto;
+      padding: 20px;
+    }
+    h1 {
+      color: #333;
+    }
+    .button-group {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-top: 30px;
+    }
+    button {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 500;
+      transition: opacity 0.2s;
+    }
+    button:hover {
+      opacity: 0.9;
+    }
+    .btn-success { background: #10b981; color: white; }
+    .btn-error { background: #ef4444; color: white; }
+    .btn-warning { background: #f59e0b; color: white; }
+    .btn-info { background: #3b82f6; color: white; }
+    .btn-default { background: #6b7280; color: white; }
+  </style>
+</head>
+<body>
+  <h1>🍞 Toast Message Library</h1>
+  <p>Click the buttons below to test different toast notifications:</p>
+  
+  <div class="button-group">
+    <button class="btn-success" id="btn-success">Success (Default Green)</button>
+    <button class="btn-error" id="btn-error">Error (Default Red)</button>
+    <button class="btn-warning" id="btn-warning">Warning (Default Orange)</button>
+    <button class="btn-info" id="btn-info">Info (Default Blue)</button>
+    <button class="btn-default" id="btn-custom-color">Custom Color (Purple)</button>
+    <button class="btn-default" id="btn-custom-position">Custom Position (Bottom-Left)</button>
+    <button class="btn-default" id="btn-custom-duration">Custom Duration (10s)</button>
+    <button class="btn-default" id="btn-hover-test">Hover Test (Pause on Hover)</button>
+    <button class="btn-default" id="btn-single-function">Single Function (All Options)</button>
+    <button class="btn-default" id="btn-clear">Clear All Toasts</button>
+  </div>
+
+  <script type="module">
+    import { toast } from './dist/core.esm.js';
+
+    // Attach event listeners (script is at bottom, so DOM is ready)
+    document.getElementById('btn-success').addEventListener('click', () => {
+      // Default green color for success
+      toast.show('Operation completed successfully! 🎉', {
+        type: 'success',
+        duration: 3000
+      });
+    });
+
+    document.getElementById('btn-error').addEventListener('click', () => {
+      // Default red color for error
+      toast.show('Something went wrong. Please try again. ❌', {
+        type: 'error',
+        duration: 3000
+      });
+    });
+
+    document.getElementById('btn-warning').addEventListener('click', () => {
+      // Default orange color for warning
+      toast.show('Please check your input before submitting. ⚠️', {
+        type: 'warning',
+        duration: 3000
+      });
+    });
+
+    document.getElementById('btn-info').addEventListener('click', () => {
+      // Default blue color for info
+      toast.show('Here is some useful information for you. ℹ️', {
+        type: 'info',
+        duration: 3000
+      });
+    });
+
+    document.getElementById('btn-custom-color').addEventListener('click', () => {
+      // Custom purple color (overrides default)
+      toast.show('This toast has a custom purple color! 💜', {
+        type: 'success', // Type is success but color overrides it
+        color: '#9333ea', // Custom purple background
+        textColor: '#fff', // White text
+        duration: 4000
+      });
+    });
+
+    document.getElementById('btn-custom-position').addEventListener('click', () => {
+      // Custom position
+      toast.show('This toast appears at bottom-left position', {
+        type: 'info',
+        position: 'bottom-left',
+        duration: 3000
+      });
+    });
+
+    document.getElementById('btn-custom-duration').addEventListener('click', () => {
+      // Custom duration (10 seconds)
+      toast.show('This toast will stay for 10 seconds', {
+        type: 'info',
+        duration: 10000, // 10 seconds
+        position: 'top-center'
+      });
+    });
+
+    document.getElementById('btn-hover-test').addEventListener('click', () => {
+      // Hover to pause - try hovering over this toast!
+      toast.show('Hover over me to pause! Move mouse away to resume. 🖱️', {
+        type: 'success',
+        duration: 5000, // 5 seconds, but pauses on hover
+        position: 'top-center'
+      });
+    });
+
+    document.getElementById('btn-single-function').addEventListener('click', () => {
+      // Single show() function with all customizations
+      toast.show('Single function with all options: custom color, position, and duration! 🎨', {
+        type: 'warning', // Type for default behavior
+        color: '#ec4899', // Custom pink color (overrides default)
+        textColor: '#fff', // Custom text color
+        position: 'bottom-right', // Custom position
+        duration: 8000, // 8 seconds (pauses on hover)
+        dismissible: true, // Can be closed manually
+        onClose: () => {}
+      });
+    });
+
+    document.getElementById('btn-clear').addEventListener('click', () => {
+      toast.clear();
+    });
+  </script>
+</body>
+</html>
+

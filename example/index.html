@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Toast Message Example</title>
+  <link rel="stylesheet" href="../dist/styles.css">
+  <style>
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+      max-width: 800px;
+      margin: 50px auto;
+      padding: 20px;
+    }
+    .button-group {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 20px 0;
+    }
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      transition: opacity 0.2s;
+    }
+    button:hover {
+      opacity: 0.8;
+    }
+    .btn-success { background: #10b981; color: white; }
+    .btn-error { background: #ef4444; color: white; }
+    .btn-warning { background: #f59e0b; color: white; }
+    .btn-info { background: #3b82f6; color: white; }
+    .btn-default { background: #6b7280; color: white; }
+  </style>
+</head>
+<body>
+  <h1>Toast Message Library - Example</h1>
+  
+  <div class="button-group">
+    <button class="btn-success" id="btn-success">Success Toast</button>
+    <button class="btn-error" id="btn-error">Error Toast</button>
+    <button class="btn-warning" id="btn-warning">Warning Toast</button>
+    <button class="btn-info" id="btn-info">Info Toast</button>
+    <button class="btn-default" id="btn-custom">Custom Toast</button>
+    <button class="btn-default" id="btn-clear">Clear All</button>
+  </div>
+
+  <script type="module">
+    import { toast } from '../dist/core.esm.js';
+
+    document.getElementById('btn-success').addEventListener('click', () => {
+      toast.success('Operation completed successfully!');
+    });
+
+    document.getElementById('btn-error').addEventListener('click', () => {
+      toast.error('Something went wrong. Please try again.');
+    });
+
+    document.getElementById('btn-warning').addEventListener('click', () => {
+      toast.warning('Please check your input before submitting.');
+    });
+
+    document.getElementById('btn-info').addEventListener('click', () => {
+      toast.info('Here is some useful information for you.');
+    });
+
+    document.getElementById('btn-custom').addEventListener('click', () => {
+      toast.show('Custom toast with 5 second duration', {
+        type: 'info',
+        duration: 5000,
+        position: 'bottom-center',
+        onClose: () => {}
+      });
+    });
+
+    document.getElementById('btn-clear').addEventListener('click', () => {
+      toast.clear();
+    });
+  </script>
+</body>
+</html>
+
